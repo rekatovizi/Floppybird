@@ -17,10 +17,10 @@ namespace Floppybird
 
         private double Tavolsag => palya.ActualWidth * 0.35;
 
-        public Jatek(Canvas palya, Image madarKep)
+        public Jatek(Canvas palya, Image madarKep, Image eso)
         {
             this.palya = palya;
-            madar = new Madar(madarKep);
+            madar = new Madar(madarKep, eso);
 
             for (int i = 0; i < 5; i++)
                 UjAkadaly();

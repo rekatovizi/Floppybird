@@ -9,15 +9,24 @@ namespace Floppybird
     public class Madar
     {
         private Image kep;
+        private Image eso;
 
-        public Madar(Image kep)
+        public Madar(Image kep, Image eso)
         {
             this.kep = kep;
+            this.eso = eso;
         }
 
         public void Esik()
         {
-            Canvas.SetTop(kep, Canvas.GetTop(kep) + 2 );
+            if (eso.Visibility == Visibility.Visible)
+            {
+                Canvas.SetTop(kep, Canvas.GetTop(kep) + 4);
+            }
+            else
+            {
+                Canvas.SetTop(kep, Canvas.GetTop(kep) + 2 );
+            }
         }
 
         public void Ugrik()

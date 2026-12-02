@@ -34,9 +34,9 @@ namespace Floppybird
         private void Timer_Tick(object? sender, EventArgs e)
         {
             jatek.Frissites();
-
+            tb_score.Text = $"Score = {jatek.Score}";
             if (jatek.Utkozes())
-            {
+            { 
                 timer.Stop();
                 MessageBox.Show("Vesztettél!");
                 Application.Current.Shutdown();
@@ -47,6 +47,7 @@ namespace Floppybird
         {
             if (e.Key == Key.Space && timer.IsEnabled)
                 jatek.Ugras();
+            
         }
 
         private void cb_eso_Checked(object sender, RoutedEventArgs e)

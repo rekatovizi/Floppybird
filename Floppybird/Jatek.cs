@@ -14,8 +14,11 @@ namespace Floppybird
 
         private const double Sebesseg = 5;
         private const double Res = 150;
+        private int score = 0;
 
         private double Tavolsag => palya.ActualWidth * 0.35;
+
+        public int Score { get => score; set => score = value; }
 
         public Jatek(Canvas palya, Image madarKep, Image eso)
         {
@@ -72,7 +75,9 @@ namespace Floppybird
                         random,
                         palya.ActualHeight
                     );
+                    score++;
                 }
+                
             }
         }
 

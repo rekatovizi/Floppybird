@@ -44,6 +44,7 @@
                     </LinearGradientBrush>
                 </Rectangle.Fill>
             </Rectangle>
+            <TextBlock x:Name="tb_score"  Canvas.Left="21" TextWrapping="Wrap" Text="Score = " Canvas.Top="18"/>
 
 
 

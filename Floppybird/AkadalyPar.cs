@@ -59,6 +59,8 @@ namespace Floppybird
 
         public double JobbSzel => X + Szelesseg;
 
+        public double balSzel => X;
+
         public Rect FelsoRect => new Rect(
             X, Canvas.GetTop(Felso),
             Felso.Width, Felso.Height

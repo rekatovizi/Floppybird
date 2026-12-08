@@ -1,8 +1,5 @@
-﻿
-using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Shapes;
 
 namespace Floppybird
 {
@@ -10,6 +7,9 @@ namespace Floppybird
     {
         private Image kep;
         private Image eso;
+
+        private const double Gravity = 2;
+        private const double Jump = -40; 
 
         public Madar(Image kep, Image eso)
         {
@@ -21,21 +21,22 @@ namespace Floppybird
         {
             if (eso.Visibility == Visibility.Visible)
             {
-                Canvas.SetTop(kep, Canvas.GetTop(kep) + 4);
+                double y = Canvas.GetTop(kep) + Gravity +1;
+                Canvas.SetTop(kep, y);
             }
             else
             {
-                Canvas.SetTop(kep, Canvas.GetTop(kep) + 2 );
+                double y = Canvas.GetTop(kep) + Gravity;
+                Canvas.SetTop(kep, y);
             }
         }
 
         public void Ugrik()
         {
-            double uj = Canvas.GetTop(kep) - 50;
-
-            Canvas.SetTop(kep, Math.Max(0, uj));
+            Canvas.SetTop(kep, Canvas.GetTop(kep) + Jump);
         }
 
+        // collision detection
         public Rect Terulet => new Rect(
             Canvas.GetLeft(kep),
             Canvas.GetTop(kep),

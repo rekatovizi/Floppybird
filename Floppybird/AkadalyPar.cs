@@ -1,5 +1,4 @@
 ﻿
-using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -15,7 +14,8 @@ namespace Floppybird
         private const double Szelesseg = 60;
         private const double Res = 150;
 
-        public AkadalyPar(Canvas canvas, double x, double random)
+        //akadály alkotása
+        public AkadalyPar(Canvas canvas, double xpozition, double random)
         {
             Felso = new Rectangle
             {
@@ -32,44 +32,43 @@ namespace Floppybird
             canvas.Children.Add(Felso);
             canvas.Children.Add(Also);
 
-            Beallitas(x, random, canvas.ActualHeight);
+            Beallitas(xpozition, random, canvas.ActualHeight);
         }
-
-        public void Beallitas(double x, double random, double palyaMagassag)
+        //akadály helyzetének beállítása
+        public void Beallitas(double xpozition, double random, double palyaMagassag)
         {
             Felso.Height = random;
             Also.Height = palyaMagassag - random - Res;
 
-            Canvas.SetLeft(Felso, x);
+            Canvas.SetLeft(Felso, xpozition);
             Canvas.SetTop(Felso, 0);
 
-            Canvas.SetLeft(Also, x);
+            Canvas.SetLeft(Also, xpozition);
             Canvas.SetTop(Also, random + Res);
         }
 
-        public void Mozgat(double sebesseg)
+        public void Mozgat(double speed)
         {
-            double x = Canvas.GetLeft(Felso) - sebesseg;
+            double x = Canvas.GetLeft(Felso) - speed;
 
             Canvas.SetLeft(Felso, x);
             Canvas.SetLeft(Also, x);
         }
 
-        public double X => Canvas.GetLeft(Felso);
+        //colision detection
 
-        public double JobbSzel => X + Szelesseg;
+        public double Ballszel => Canvas.GetLeft(Felso);
 
-        public double balSzel => X;
+        public double JobbSzel => Ballszel + Szelesseg;
 
         public Rect FelsoRect => new Rect(
-            X, Canvas.GetTop(Felso),
+            Ballszel, Canvas.GetTop(Felso),
             Felso.Width, Felso.Height
         );
 
         public Rect AlsoRect => new Rect(
-            X, Canvas.GetTop(Also),
+            Ballszel, Canvas.GetTop(Also),
             Also.Width, Also.Height
         );
     }
 }
-

@@ -12,6 +12,7 @@ namespace Floppybird
         private Madar madar;
         private Random r = new Random();
 
+        private Eso eso;
         private List<AkadalyPar> akadalyok = new List<AkadalyPar>();
 
         private const double Speed = 5;
@@ -23,10 +24,13 @@ namespace Floppybird
 
         public int Score => score;
 
-        public Jatek(Canvas palya, Image madarKep, Image eso)
+        public Jatek(Canvas palya, Image madarKep, Image esoKep)
         {
             this.palya = palya;
-            madar = new Madar(madarKep, eso);
+            madar = new Madar(madarKep, esoKep);
+
+            eso = new Eso(palya, esoKep);
+            eso.Lathatosag(false);
 
             for (int i = 0; i < 5; i++)
             {
@@ -52,6 +56,7 @@ namespace Floppybird
         {
             madar.Esik();
             AkadalyMozgas();
+            eso.Mozgat();
         }
 
         private void AkadalyMozgas()
@@ -111,6 +116,12 @@ namespace Floppybird
             }
 
             return false;
+        }
+
+        public void EsoBeallitas(bool lathato)
+        {
+            eso.Lathatosag(lathato);
+            madar.EsoBekapcsolva = lathato;
         }
     }
 }

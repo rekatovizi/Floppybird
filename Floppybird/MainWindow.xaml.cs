@@ -53,33 +53,22 @@ namespace Floppybird
 
         private void cb_eso_Checked(object sender, RoutedEventArgs e)
         {
-            if (cb_eso.IsChecked == true)
-            {
-                img_eso.Visibility = Visibility.Visible;
-            }
+            jatek.EsoBeallitas(true);
         }
+
         private void cb_eso_Unchecked(object sender, RoutedEventArgs e)
         {
-            if (cb_eso.IsChecked == false)
-            {
-                img_eso.Visibility = Visibility.Hidden;
-            }
+            jatek.EsoBeallitas(false);
         }
 
         private void cb_kod_Checked(object sender, RoutedEventArgs e)
         {
-            if (cb_kod.IsChecked == true)
-            {
-                r_kod.Visibility = Visibility.Visible;
-            }
+            r_kod.Visibility = Visibility.Visible;
         }
 
         private void cb_kod_Unchecked(object sender, RoutedEventArgs e)
         {
-            if (cb_kod.IsChecked == false)
-            {
-                r_kod.Visibility = Visibility.Hidden;
-            }
+           r_kod.Visibility = Visibility.Hidden;
         }
     }
 }

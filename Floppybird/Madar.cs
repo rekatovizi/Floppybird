@@ -7,7 +7,7 @@ namespace Floppybird
     {
         private Image kep;
         private Image eso;
-
+        public bool EsoBekapcsolva = false;
         private const double Gravity = 2;
         private const double Jump = -40; 
 
@@ -19,15 +19,15 @@ namespace Floppybird
 
         public void Esik()
         {
-            if (eso.Visibility == Visibility.Visible)
+            if (EsoBekapcsolva)
             {
-                double y = Canvas.GetTop(kep) + Gravity +1;
-                Canvas.SetTop(kep, y);
+                double yposition = Canvas.GetTop(kep) + Gravity + 2;
+                Canvas.SetTop(kep, yposition);
             }
             else
             {
-                double y = Canvas.GetTop(kep) + Gravity;
-                Canvas.SetTop(kep, y);
+                double yposition = Canvas.GetTop(kep) + Gravity;
+                Canvas.SetTop(kep, yposition);
             }
         }
 

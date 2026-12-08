@@ -11,7 +11,7 @@
     <Grid>
         <Canvas x:Name="jateter" KeyDown="Space" >
             <Image x:Name="img_floppybird" Source="pack://application:,,,/floppybird.png" Height="25" Canvas.Left="21" Canvas.Top="205" Width="33" HorizontalAlignment="Left" VerticalAlignment="Top" Canvas.ZIndex="10" />
-            <Image x:Name="img_halap" Source="/alaphatter.png" Height="437" Canvas.Top="-2" Width="798" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="Fill">
+            <Image x:Name="img_halap" Source="/alaphatter.png" Height="437" Canvas.Top="-2" Width="798" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="Fill" >
                 <Image.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform/>
@@ -21,7 +21,7 @@
                     </TransformGroup>
                 </Image.RenderTransform>
             </Image>
-            <Image x:Name="img_eso" Source="/eső_konvertalt.png" Height="434" Width="800" Stretch="Fill" Opacity="0.5" Visibility="Hidden"  />
+            <Image x:Name="img_eso" Source="/esocsepp.png" Width="15" Height="25" Visibility="Hidden" Opacity="1"/>
             <CheckBox x:Name="cb_kod" Content="köd" Canvas.Left="719" Canvas.Top="10" Canvas.ZIndex="11" Checked="cb_kod_Checked" Unchecked="cb_kod_Unchecked" Focusable="False"/>
             <CheckBox x:Name="cb_eso" Content="eső" Canvas.Left="643" Canvas.Top="10" RenderTransformOrigin="0.504,0.864" HorizontalAlignment="Center" VerticalAlignment="Top" Checked="cb_eso_Checked" Unchecked="cb_eso_Unchecked" Canvas.ZIndex="11" Focusable="False"/>
             <Rectangle x:Name="r_kod"  Height="794" Width="442" Canvas.Left="182" Canvas.Top="-182" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Left" VerticalAlignment="Center" Canvas.ZIndex="10" Visibility="Hidden" >

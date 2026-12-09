@@ -11,7 +11,6 @@ namespace Floppybird
         private DispatcherTimer timer;
         private Jatek jatek;
 
-
         public MainWindow()
         {
             InitializeComponent();
@@ -60,15 +59,43 @@ namespace Floppybird
         {
             jatek.EsoBeallitas(false);
         }
+        public void EsoCheckboxAllitas(bool ertek)
+        {
+            if (ertek)
+            {
+                cb_eso.IsChecked = true;
+                img_eso.Visibility = Visibility.Visible;
+
+            }
+            else
+            {
+                cb_eso.IsChecked = false;
+                img_eso.Visibility = Visibility.Hidden;
+            }
+        }
 
         private void cb_kod_Checked(object sender, RoutedEventArgs e)
         {
-            r_kod.Visibility = Visibility.Visible;
+            KodCheckboxAllitas(true);
         }
 
         private void cb_kod_Unchecked(object sender, RoutedEventArgs e)
         {
-           r_kod.Visibility = Visibility.Hidden;
+            KodCheckboxAllitas(false);
+        }
+        public void KodCheckboxAllitas(bool ertek)
+        {
+            if (ertek)
+            {
+                cb_kod.IsChecked = true;
+                r_kod.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                cb_kod.IsChecked = false;
+                r_kod.Visibility = Visibility.Hidden;  
+            }
+            
         }
     }
 }

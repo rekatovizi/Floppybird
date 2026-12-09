@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Xml.Serialization;
 
 namespace Floppybird
 {
@@ -89,6 +90,32 @@ namespace Floppybird
                     );
 
                     score++;
+                    if (score % 5 == 0)
+                    {
+                        Random rnd = new Random();
+                        switch(rnd.Next(0, 3))
+                        {
+                            case 0:
+                                EsoBeallitas(true);
+                                KodBeallitas(false);
+                                break;
+                            case 1:
+                                EsoBeallitas(false);
+                                KodBeallitas(true);
+                                break;
+                            case 2:
+                                EsoBeallitas(true);
+                                KodBeallitas(true);
+                                break;
+                            case 3:
+                                EsoBeallitas(false);
+                                KodBeallitas(false); 
+                                break;
+
+
+                        }
+                    }
+                   
                 }
             }
         }
@@ -118,10 +145,33 @@ namespace Floppybird
             return false;
         }
 
+        MainWindow main = Application.Current.MainWindow as MainWindow;
         public void EsoBeallitas(bool lathato)
         {
-            eso.Lathatosag(lathato);
-            madar.EsoBekapcsolva = lathato;
+            if (lathato)
+            {
+                main.EsoCheckboxAllitas(true);
+                eso.Lathatosag(true);
+            }
+            else
+            {
+                main.EsoCheckboxAllitas(false);
+                eso.Lathatosag(false);
+            }
+
         }
+
+        public void KodBeallitas(bool lathato)
+        {
+            if (lathato)
+            {
+                main?.KodCheckboxAllitas(true);
+            }
+            else
+            {
+                main?.KodCheckboxAllitas(false); 
+            }
+        }
+
     }
 }

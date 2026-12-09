@@ -48,10 +48,7 @@ namespace Floppybird
                 {
                     y = -25;
 
-                    Canvas.SetLeft(
-                        csepp,
-                        r.Next(0, (int)palya.ActualWidth)
-                    );
+                    Canvas.SetLeft(csepp,r.Next(0, (int)palya.ActualWidth));
                 }
 
                 Canvas.SetTop(csepp, y);
@@ -72,5 +69,7 @@ namespace Floppybird
                 }
             }
         }
+
+
     }
 }

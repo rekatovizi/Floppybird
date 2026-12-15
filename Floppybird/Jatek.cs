@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using System.Xml.Serialization;
 using System.IO;
+
 namespace Floppybird
 {
     public class Jatek
@@ -14,6 +14,8 @@ namespace Floppybird
         private Random r = new Random();
 
         private Eso eso;
+        private Image esoKep;
+
         private List<AkadalyPar> akadalyok = new List<AkadalyPar>();
 
         private double Speed = 5;
@@ -21,6 +23,7 @@ namespace Floppybird
 
         private int score = 0;
 
+        // Rekord mentése és betöltése
         internal int HighScore
         {
             get
@@ -28,11 +31,13 @@ namespace Floppybird
                 if (File.Exists("mentes.txt"))
                 {
                     string content = File.ReadAllText("mentes.txt");
+
                     if (int.TryParse(content, out int highScore))
                     {
                         return highScore;
                     }
                 }
+
                 return 0;
             }
             set
@@ -41,8 +46,6 @@ namespace Floppybird
             }
         }
 
-
-
         private double Tavolsag => palya.ActualWidth * 0.35;
 
         public int Score => score;
@@ -50,6 +53,8 @@ namespace Floppybird
         public Jatek(Canvas palya, Image madarKep, Image esoKep)
         {
             this.palya = palya;
+            this.esoKep = esoKep;
+
             madar = new Madar(madarKep, esoKep);
 
             eso = new Eso(palya, esoKep);
@@ -60,7 +65,8 @@ namespace Floppybird
                 UjAkadaly();
             }
         }
-        //akadály létrehozása
+
+        // Akadály létrehozása
         private void UjAkadaly()
         {
             double min = palya.ActualHeight * 0.2;
@@ -75,6 +81,7 @@ namespace Floppybird
             akadalyok.Add(uj);
         }
 
+        // Játék frissítése
         public void Frissites()
         {
             madar.Esik();
@@ -82,6 +89,7 @@ namespace Floppybird
             eso.Mozgat();
         }
 
+        // Akadályok mozgatása
         private void AkadalyMozgas()
         {
             foreach (AkadalyPar akadaly in akadalyok)
@@ -91,20 +99,20 @@ namespace Floppybird
                 if (akadaly.JobbSzel < 0)
                 {
                     double maxX = 0;
-                    // Find the rightmost obstacle
+
                     foreach (AkadalyPar masik in akadalyok)
                     {
                         if (masik.Ballszel > maxX)
                         {
                             maxX = masik.Ballszel;
                         }
-
                     }
+
                     double min = palya.ActualHeight * 0.2;
                     double max = palya.ActualHeight - Res - min;
 
                     double random = r.Next((int)min, (int)max);
-                    // Reposition the obstacle to the right of the rightmost obstacle
+
                     akadaly.Beallitas(
                         maxX + Tavolsag,
                         random,
@@ -112,48 +120,46 @@ namespace Floppybird
                     );
 
                     score++;
+
                     if (score % 5 == 0)
                     {
-                        Random rnd = new Random();
-                        if (Speed < 12) 
+                        if (Speed < 12)
                         {
-                            Speed ++;
+                            Speed++;
                         }
-                        switch(rnd.Next(0, 3))
+
+                        switch (r.Next(0, 3))
                         {
                             case 0:
                                 EsoBeallitas(true);
                                 KodBeallitas(false);
                                 break;
+
                             case 1:
                                 EsoBeallitas(false);
                                 KodBeallitas(true);
                                 break;
+
                             case 2:
                                 EsoBeallitas(true);
                                 KodBeallitas(true);
                                 break;
-                            case 3:
-                                EsoBeallitas(false);
-                                KodBeallitas(false); 
-                                break;
-
-
                         }
                     }
-                   
                 }
             }
         }
 
+        // Ugrás
         public void Ugras()
         {
             madar.Ugrik();
         }
 
+        // Ütközésvizsgálat
         public bool Utkozes()
         {
-            if (madar.Terulet.Top < 0 || 
+            if (madar.Terulet.Top < 0 ||
                 madar.Alja > palya.ActualHeight)
             {
                 return true;
@@ -171,22 +177,24 @@ namespace Floppybird
             return false;
         }
 
+        // Eső beállítása
         MainWindow main = Application.Current.MainWindow as MainWindow;
+
         public void EsoBeallitas(bool lathato)
         {
             if (lathato)
             {
-                main.EsoCheckboxAllitas(true);
+                main?.EsoCheckboxAllitas(true);
                 eso.Lathatosag(true);
             }
             else
             {
-                main.EsoCheckboxAllitas(false);
+                main?.EsoCheckboxAllitas(false);
                 eso.Lathatosag(false);
             }
-
         }
 
+        // Köd beállítása
         public void KodBeallitas(bool lathato)
         {
             if (lathato)
@@ -195,9 +203,38 @@ namespace Floppybird
             }
             else
             {
-                main?.KodCheckboxAllitas(false); 
+                main?.KodCheckboxAllitas(false);
             }
         }
 
+        // Új játék indítása
+        public void Ujrainditas()
+        {
+            foreach (AkadalyPar akadaly in akadalyok)
+            {
+                palya.Children.Remove(akadaly.Felso);
+                palya.Children.Remove(akadaly.Also);
+            }
+
+            akadalyok.Clear();
+
+            eso.Torles();
+
+            eso = new Eso(palya, esoKep);
+            eso.Lathatosag(false);
+
+            madar.Alaphelyzet();
+
+            score = 0;
+            Speed = 5;
+
+            EsoBeallitas(false);
+            KodBeallitas(false);
+
+            for (int i = 0; i < 5; i++)
+            {
+                UjAkadaly();
+            }
+        }
     }
 }

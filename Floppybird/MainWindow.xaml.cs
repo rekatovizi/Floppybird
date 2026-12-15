@@ -17,8 +17,8 @@ namespace Floppybird
             InitializeComponent();
             Loaded += MainWindow_Loaded;
         }
-        // betöltéskor
 
+        // Betöltéskor
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             jatek = new Jatek(jateter, img_floppybird, img_eso);
@@ -29,29 +29,38 @@ namespace Floppybird
             };
 
             timer.Tick += Timer_Tick;
+        }
+
+        // Start gomb
+        private void Start_Click(object sender, RoutedEventArgs e)
+        {
+            startMenu.Visibility = Visibility.Collapsed;
+
+            jatek.Ujrainditas();
+
+            tb_score.Text = "Score = 0";
+
             timer.Start();
         }
 
         private void Timer_Tick(object? sender, EventArgs e)
         {
             jatek.Frissites();
-            tb_score.Text = $"Score = {jatek.Score}";
-            if (jatek.Utkozes())
-            { 
-                timer.Stop();
-                
-                if(jatek.Score > jatek.HighScore)
-                {
-                    jatek.HighScore = jatek.Score;
-                    //File.WriteAllText("mentes.txt", jatek.HighScore.ToString());
-                    MessageBox.Show($"Új rekord! Rekordod: {jatek.HighScore}");
 
-                }
-                else
+            tb_score.Text = $"Score = {jatek.Score}";
+
+            if (jatek.Utkozes())
+            {
+                timer.Stop();
+
+                if (jatek.Score > jatek.HighScore)
                 {
-                    MessageBox.Show($"Vesztettél! Végső Scroeod: {jatek.Score}");
+                    jatek.HighScore = jatek.Score;           
                 }
-                Application.Current.Shutdown();
+                tb_mhscore.Text = $"High score = {jatek.HighScore}";
+                tb_mscore.Text = $"Score = {jatek.Score}";
+
+                startMenu.Visibility = Visibility.Visible;
             }
         }
 
@@ -59,7 +68,6 @@ namespace Floppybird
         {
             if (e.Key == Key.Space && timer.IsEnabled)
                 jatek.Ugras();
-            
         }
 
         private void cb_eso_Checked(object sender, RoutedEventArgs e)
@@ -71,13 +79,13 @@ namespace Floppybird
         {
             jatek.EsoBeallitas(false);
         }
+
         public void EsoCheckboxAllitas(bool ertek)
         {
             if (ertek)
             {
                 cb_eso.IsChecked = true;
                 img_eso.Visibility = Visibility.Visible;
-
             }
             else
             {
@@ -95,6 +103,7 @@ namespace Floppybird
         {
             KodCheckboxAllitas(false);
         }
+
         public void KodCheckboxAllitas(bool ertek)
         {
             if (ertek)
@@ -105,9 +114,8 @@ namespace Floppybird
             else
             {
                 cb_kod.IsChecked = false;
-                r_kod.Visibility = Visibility.Hidden;  
+                r_kod.Visibility = Visibility.Hidden;
             }
-            
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿
+using System.Windows;
 using System.Windows.Controls;
 
 namespace Floppybird
@@ -7,14 +8,22 @@ namespace Floppybird
     {
         private Image kep;
         private Image eso;
+
+        private double kezdoX;
+        private double kezdoY;
+
         public bool EsoBekapcsolva = false;
+
         private const double Gravity = 2;
-        private const double Jump = -40; 
+        private const double Jump = -40;
 
         public Madar(Image kep, Image eso)
         {
             this.kep = kep;
             this.eso = eso;
+
+            kezdoX = Canvas.GetLeft(kep);
+            kezdoY = Canvas.GetTop(kep);
         }
 
         public void Esik()
@@ -36,7 +45,14 @@ namespace Floppybird
             Canvas.SetTop(kep, Canvas.GetTop(kep) + Jump);
         }
 
-        // collision detection
+        // Madár visszaállítása
+        public void Alaphelyzet()
+        {
+            Canvas.SetLeft(kep, kezdoX);
+            Canvas.SetTop(kep, kezdoY);
+        }
+
+        // Ütközésvizsgálat
         public Rect Terulet => new Rect(
             Canvas.GetLeft(kep),
             Canvas.GetTop(kep),

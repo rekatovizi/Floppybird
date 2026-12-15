@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -34,6 +35,7 @@ namespace Floppybird
 
                 palya.Children.Add(csepp);
                 Canvas.SetZIndex(csepp, 5);
+
                 esocseppek.Add(csepp);
             }
         }
@@ -48,13 +50,14 @@ namespace Floppybird
                 {
                     y = -25;
 
-                    Canvas.SetLeft(csepp,r.Next(0, (int)palya.ActualWidth));
+                    Canvas.SetLeft(csepp,
+                        r.Next(0, (int)palya.ActualWidth));
                 }
 
                 Canvas.SetTop(csepp, y);
             }
         }
-        //eső cseppek láthatóságának beállítása
+
         public void Lathatosag(bool lathato)
         {
             foreach (Image csepp in esocseppek)
@@ -70,6 +73,15 @@ namespace Floppybird
             }
         }
 
+        // Régi esőcseppek törlése
+        public void Torles()
+        {
+            foreach (Image csepp in esocseppek)
+            {
+                palya.Children.Remove(csepp);
+            }
 
+            esocseppek.Clear();
+        }
     }
 }

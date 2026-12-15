@@ -16,7 +16,7 @@ namespace Floppybird
         private Eso eso;
         private List<AkadalyPar> akadalyok = new List<AkadalyPar>();
 
-        private const double Speed = 5;
+        private double Speed = 5;
         private const double Res = 150;
 
         private int score = 0;
@@ -93,6 +93,10 @@ namespace Floppybird
                     if (score % 5 == 0)
                     {
                         Random rnd = new Random();
+                        if (Speed < 12) 
+                        {
+                            Speed ++;
+                        }
                         switch(rnd.Next(0, 3))
                         {
                             case 0:

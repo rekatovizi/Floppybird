@@ -12,6 +12,8 @@
     <None Remove="alaphatter.png" />
     <None Remove="esocsepp.png" />
     <None Remove="floppybird.png" />
+    <None Remove="forditottpipe.png" />
+    <None Remove="pipe.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,6 +27,8 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="esocsepp.png" />
+    <Resource Include="forditottpipe.png" />
+    <Resource Include="pipe.png" />
   </ItemGroup>
 
 </Project>

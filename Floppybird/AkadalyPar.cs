@@ -1,7 +1,9 @@
 ﻿
+using System.IO.Pipelines;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
 namespace Floppybird
@@ -14,19 +16,26 @@ namespace Floppybird
         private const double Szelesseg = 60;
         private const double Res = 150;
 
+        BitmapImage kep = new BitmapImage(new Uri("pack://application:,,,/Pipe.png"));
+        BitmapImage forditott = new BitmapImage(new Uri("pack://application:,,,/Forditottpipe.png"));
+
+
         //akadály alkotása
         public AkadalyPar(Canvas canvas, double xpozition, double random)
         {
             Felso = new Rectangle
             {
                 Width = Szelesseg,
-                Fill = Brushes.Green
+                
+                Fill = new ImageBrush(forditott)
+                
             };
+            
 
             Also = new Rectangle
             {
                 Width = Szelesseg,
-                Fill = Brushes.Green
+                Fill = new ImageBrush(kep)
             };
 
             canvas.Children.Add(Felso);

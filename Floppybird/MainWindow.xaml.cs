@@ -38,7 +38,7 @@ namespace Floppybird
             if (jatek.Utkozes())
             { 
                 timer.Stop();
-                MessageBox.Show("Vesztettél!");
+                MessageBox.Show($"Vesztettél! Végső Scroeod: {jatek.Score}");
                 Application.Current.Shutdown();
             }
         }

@@ -19,7 +19,7 @@ namespace Floppybird
 
         public void Esik()
         {
-            if (EsoBekapcsolva)
+            if (eso.Visibility == Visibility.Visible)
             {
                 double yposition = Canvas.GetTop(kep) + Gravity + 2;
                 Canvas.SetTop(kep, yposition);

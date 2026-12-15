@@ -21,6 +21,10 @@ namespace Floppybird
 
         private int score = 0;
 
+        internal int HighScore = 0;
+
+
+
         private double Tavolsag => palya.ActualWidth * 0.35;
 
         public int Score => score;

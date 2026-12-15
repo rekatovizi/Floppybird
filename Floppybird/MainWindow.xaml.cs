@@ -3,6 +3,7 @@ using System;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using System.IO;
 
 namespace Floppybird
 {
@@ -42,7 +43,9 @@ namespace Floppybird
                 if(jatek.Score > jatek.HighScore)
                 {
                     jatek.HighScore = jatek.Score;
+                    //File.WriteAllText("mentes.txt", jatek.HighScore.ToString());
                     MessageBox.Show($"Új rekord! Rekordod: {jatek.HighScore}");
+
                 }
                 else
                 {

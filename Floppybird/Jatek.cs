@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Xml.Serialization;
-
+using System.IO;
 namespace Floppybird
 {
     public class Jatek
@@ -21,7 +21,25 @@ namespace Floppybird
 
         private int score = 0;
 
-        internal int HighScore = 0;
+        internal int HighScore
+        {
+            get
+            {
+                if (File.Exists("mentes.txt"))
+                {
+                    string content = File.ReadAllText("mentes.txt");
+                    if (int.TryParse(content, out int highScore))
+                    {
+                        return highScore;
+                    }
+                }
+                return 0;
+            }
+            set
+            {
+                File.WriteAllText("mentes.txt", value.ToString());
+            }
+        }
 
 
 

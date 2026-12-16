@@ -27,7 +27,7 @@ namespace Floppybird
             {
                 Interval = TimeSpan.FromMilliseconds(16)
             };
-
+            tb_mhscore.Text = $"High score = {jatek.HighScore}";
             timer.Tick += Timer_Tick;
         }
 

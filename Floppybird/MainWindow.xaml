@@ -54,7 +54,7 @@
 
             <TextBlock Text="Floppy Bird" FontSize="25" HorizontalAlignment="Center" Margin="10"/>
             <TextBlock x:Name="tb_mscore" TextWrapping="Wrap" Text="Score = 0" Width="100" />
-            <TextBlock x:Name="tb_mhscore" TextWrapping="Wrap" Text="High score = 0" Width="100"/>
+            <TextBlock x:Name="tb_mhscore" TextWrapping="Wrap" Text="High score =" Width="100"/>
 
             <Button Content="Start" Width="100" Height="40" Click="Start_Click" Margin="10"/>
         </StackPanel>
